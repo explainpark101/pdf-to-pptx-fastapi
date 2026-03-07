@@ -26,6 +26,27 @@ torchvision = [
     { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
 ]
 
+[[tool.uv.dependency-metadata]]
+name = "doclayout-yolo"
+version = "0.0.4"
+requires-dist = [
+    "albumentations",
+    "matplotlib",
+    "opencv-python-headless",
+    "pandas",
+    "pillow",
+    "psutil",
+    "py-cpuinfo",
+    "pyyaml",
+    "requests",
+    "scipy",
+    "seaborn",
+    "thop",
+    "torch",
+    "torchvision",
+    "tqdm",
+]
+
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
