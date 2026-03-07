@@ -4,6 +4,7 @@ import { ProgressBar } from "@/components/ProgressBar";
 import { DownloadButton } from "@/components/DownloadButton";
 import { ErrorAlert } from "@/components/ErrorAlert";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { NotificationPermissionPrompt } from "@/components/NotificationPermissionPrompt";
 import { useConvert } from "@/hooks/useConvert";
 import { FileText, RefreshCw } from "lucide-react";
 
@@ -45,6 +46,8 @@ export function ConvertPage() {
           </div>
           <ThemeToggle />
         </header>
+
+        <NotificationPermissionPrompt />
 
         <main className="space-y-6">
           <div className="p-6 rounded-2xl bg-white dark:bg-gray-600/80 border border-zinc-200 dark:border-gray-500 shadow-sm">

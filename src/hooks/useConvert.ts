@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { showConversionCompleteNotification } from "@/utils/notifications";
 
 type ConvertStatus = "idle" | "converting" | "done" | "failed";
 
@@ -63,6 +64,7 @@ export function useConvert() {
 
         if (data.status === "done" && data.download_url) {
           evtSource.close();
+          showConversionCompleteNotification(originalFilename);
           setState((prev) => ({
             ...prev,
             status: "done",
