@@ -25,7 +25,7 @@ COPY app ./app
 COPY --from=frontend /app/dist ./dist
 
 # Install dependencies and project
-RUN uv sync --no-dev --extra cpu
+RUN if [ "${USE_CUDA}" = "true" ]; then uv sync --no-dev --extra cuda; else uv sync --no-dev --extra cpu; fi
 
 EXPOSE 8000
 
