@@ -1,14 +1,14 @@
 # Stage 1: Build frontend
-FROM oven/bun:1 AS frontend
+FROM oven/bun:latest AS frontend
 WORKDIR /app
 
 COPY package.json ./
 RUN bun install
 
-COPY index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json ./
+COPY index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json eslint.config.js ./
 COPY src ./src
 COPY public ./public
-RUN bun run build:prod
+RUN bun run build
 
 # Stage 2: Python backend
 FROM python:3.13-slim
