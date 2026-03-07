@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-*: initial;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+button {
+  @apply cursor-pointer;
+}

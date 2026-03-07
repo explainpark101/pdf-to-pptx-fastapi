@@ -1,105 +1,14 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PDF to PPTX 변환</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="min-h-screen bg-gray-100 p-6">
-  <div class="max-w-2xl mx-auto">
-    <h1 class="text-2xl font-bold mb-6">PDF to PPTX 변환</h1>
-
-    <form id="uploadForm" class="mb-6">
-      <label class="block mb-2 font-medium">PDF 파일 선택</label>
-      <input type="file" name="file" accept=".pdf" required
-        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-blue-500 file:text-white file:cursor-pointer hover:file:bg-blue-600">
-      <button type="submit" id="submitBtn"
-        class="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed">
-        변환 시작
-      </button>
-    </form>
-
-    <div id="progress" class="hidden mb-6">
-      <p id="progressText" class="mb-2 text-sm text-gray-600"></p>
-      <div class="w-full bg-gray-200 rounded-full h-2">
-        <div id="progressBar" class="bg-blue-500 h-2 rounded-full transition-all" style="width: 0%"></div>
-      </div>
-    </div>
-
-    <div id="result" class="hidden">
-      <a id="downloadLink" href="#" class="inline-block px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
-        PPTX 다운로드
-      </a>
-    </div>
-
-    <div id="error" class="hidden p-4 bg-red-100 text-red-700 rounded"></div>
-  </div>
-
-  <script>
-    const form = document.getElementById('uploadForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const progressDiv = document.getElementById('progress');
-    const progressText = document.getElementById('progressText');
-    const progressBar = document.getElementById('progressBar');
-    const resultDiv = document.getElementById('result');
-    const downloadLink = document.getElementById('downloadLink');
-    const errorDiv = document.getElementById('error');
-
-    const baseUrl = window.location.origin;
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fileInput = form.querySelector('input[type="file"]');
-      if (!fileInput.files.length) return;
-
-      submitBtn.disabled = true;
-      progressDiv.classList.remove('hidden');
-      resultDiv.classList.add('hidden');
-      errorDiv.classList.add('hidden');
-
-      const formData = new FormData();
-      formData.append('file', fileInput.files[0]);
-      const originalFilename = (fileInput.files[0].name || 'document').replace(/\.pdf$/i, '.pptx');
-
-      try {
-        const res = await fetch(baseUrl + '/convert', {
-          method: 'POST',
-          body: formData,
-        });
-        const { job_id } = await res.json();
-
-        const evtSource = new EventSource(baseUrl + '/convert/' + job_id + '/events');
-        evtSource.onmessage = (ev) => {
-          const data = JSON.parse(ev.data);
-          progressBar.style.width = (data.progress || 0) + '%';
-          progressText.textContent = data.message || '';
-
-          if (data.status === 'done' && data.download_url) {
-            evtSource.close();
-            downloadLink.href = baseUrl + data.download_url;
-            downloadLink.download = originalFilename;
-            resultDiv.classList.remove('hidden');
-            submitBtn.disabled = false;
-          } else if (data.status === 'failed') {
-            evtSource.close();
-            errorDiv.textContent = data.error || '변환 실패';
-            errorDiv.classList.remove('hidden');
-            submitBtn.disabled = false;
-          }
-        };
-        evtSource.onerror = () => {
-          evtSource.close();
-          errorDiv.textContent = '연결 오류';
-          errorDiv.classList.remove('hidden');
-          submitBtn.disabled = false;
-        };
-      } catch (err) {
-        errorDiv.textContent = err.message || '요청 실패';
-        errorDiv.classList.remove('hidden');
-        submitBtn.disabled = false;
-      }
-    });
-  </script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF to PPTX 변환</title>
+    <script type="module" crossorigin src="/assets/index-ChM1DZSz.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-P7Prk2-8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

@@ -179,10 +179,9 @@ async def health():
 # Static files: dist/ for demo page
 DIST_DIR = Path(__file__).parent.parent / "dist"
 if DIST_DIR.exists():
-    app.mount("/dist", StaticFiles(directory=str(DIST_DIR)), name="dist")
-
-
+    app.mount("/", StaticFiles(directory=str(DIST_DIR), html=True), name="dist")
+    
 @app.get("/")
-async def root():
-    """Redirect to demo page."""
-    return RedirectResponse("/dist/index.html")
+async def index_html():
+    return FileResponse(str(DIST_DIR / "index.html"))
+
