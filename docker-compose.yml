@@ -1,0 +1,10 @@
+services:
+  pdf-to-pptx:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - temp_jobs:/app/temp_jobs
+
+volumes:
+  temp_jobs:

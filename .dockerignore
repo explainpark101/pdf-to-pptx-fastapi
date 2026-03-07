@@ -1,0 +1,9 @@
+.venv
+__pycache__
+*.pyc
+.git
+.gitignore
+temp_jobs
+*.md
+.env
+.env.*
