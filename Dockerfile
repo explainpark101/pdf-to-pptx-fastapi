@@ -25,7 +25,7 @@ COPY app ./app
 COPY --from=frontend /app/dist ./dist
 
 # Install dependencies and project
-RUN uv sync --no-dev
+RUN uv sync --no-dev --extra cpu
 
 EXPOSE 8000
 

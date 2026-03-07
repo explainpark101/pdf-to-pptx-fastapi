@@ -1,3 +1,18 @@
+# PDF to PPTX
+
+PDF를 PPTX로 변환하는 웹 애플리케이션.
+
+## PyTorch 설치 (CPU / CUDA)
+
+[optional-dependencies](https://docs.astral.sh/uv/concepts/projects/dependencies/#optional-dependencies)를 사용합니다.
+
+- **기본 (CPU)**: `uv sync --extra cpu`
+- **CUDA**: `uv sync --extra cuda`
+
+`cpu`와 `cuda` extra는 상호 배타적(conflicts)이므로 동시에 활성화할 수 없습니다.
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
