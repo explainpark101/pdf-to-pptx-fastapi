@@ -1,3 +1,16 @@
+# Stage 1: Build frontend
+FROM oven/bun:1 AS frontend
+WORKDIR /app
+
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+
+COPY index.html vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json ./
+COPY src ./src
+COPY public ./public
+RUN bun run build
+
+# Stage 2: Python backend
 FROM python:3.13-slim
 
 WORKDIR /app
@@ -8,7 +21,7 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 # Copy project files
 COPY pyproject.toml uv.lock ./
 COPY app ./app
-COPY dist ./dist
+COPY --from=frontend /app/dist ./dist
 
 # Install dependencies and project
 RUN uv sync --no-dev
